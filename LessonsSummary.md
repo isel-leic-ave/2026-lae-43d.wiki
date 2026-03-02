@@ -1,6 +1,7 @@
 **Lessons:**
 
 * _23-02-2025_ - [Lesson 02 - Introduction and Modern VMs](#lesson-02)
+* _27-02-2025_ - [Lesson 03 - JVM componentes and Type System](#lesson-03)
 
 ***
 
@@ -91,7 +92,105 @@ _23-02-2025_ - C.2.07
 - JAR = compressed archive containing multiple .class files
 
 ## Resources:
-- [Class recording](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQDHO_w7pwpSQJmuhmDwb8xJAZMEQCn0qnzk6eLLZMWKnd4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=VfFBbj)
+
+- [Lab1](https://github.com/isel-leic-ave/2026-lae-43d/blob/main/Lesson02/lab1-guide.md)
+- [Lesson Code in Github](https://github.com/isel-leic-ave/2026-lae-43d/tree/main/Lesson02)
 
 ---
 
+## <a name="lesson-03">Lesson 03 - JVM componentes and Type System</a>
+
+_27-02-2025_ - C.2.07
+
+### Resumo da aula:
+
+- Dynamic class loading in the JVM through practical exercises with .class files
+- Demonstration of differences between static and dynamic linking in Java
+- Introduction to type systems: fundamental definitions and categorization of primitive vs. non-primitive types
+- Exploration of pass-by-value vs. pass-by-reference mechanisms
+- Usage of javap tool for analyzing metadata in .class files
+
+### Tópicos:
+
+### Dynamic Class Loading
+
+- JVM class loading behavio r
+  - Classes loaded only when needed (lazy loading)
+  - No error occurs when class is not instantiated
+  - ClassNotFoundException thrown only upon instantiation attempt
+- Class Loader component functionality
+  - Loads classes on demand during runtime
+  - JVM initially loads only the main class specified as parameter
+  - Additional classes loaded as program execution requires them
+
+### Dynamic vs. Static Linking
+
+- Binary compatibility in Java
+  - .class files can be replaced without recompiling dependent classes
+  - Compatibility maintained when method signatures remain unchanged
+- Verifier component role
+  - Validates method signatures at runtime
+  - Ensures called methods exist with correct signatures
+- Dynamic linking advantages
+  - Bug fixes possible without recompiling all dependent classes
+  - Flexible component replacement without breaking existing code
+
+### Type System Fundamentals
+
+- Definition: programming language “constitution”
+  - Set of fundamental rules governing language behavior
+  - Specification of supported types and their usage rules
+- Purpose of types
+  - Restrict permitted operations on values
+  - Define memory space allocation
+  - Control operation compatibility
+
+### Type Categories
+
+- Primitive types
+  - Built into the language (int, boolean, etc.)
+  - Pass-by-value semantics (value copied during assignment)
+  - Special instructions and optimized storage
+- Non-primitive types
+  - User-defined or library types
+  - Pass-by-reference semantics (reference copied during assignment)
+  - Internally implemented using primitive types
+
+### javap Tool
+
+- JDK utility for .class file analysis
+  - Available only in JDK, not JRE
+  - Displays metadata contained in compiled .class files
+- Key features
+  - Shows class structure in human-readable format
+  - Reveals compiler-generated type and method information
+  - Displays bytecode metadata for development analysis
+
+### Type System Differences
+
+- Kotlin vs. JVM type systems
+  - Kotlin supports global functions; JVM requires everything in classes
+  - Kotlin compiler generates wrapper classes (FileName + Kt) for global functions
+  - High-level language concepts translated to JVM-compatible constructs
+- Static vs. instance methods
+  - Static methods: belong to class, invoked via class name
+  - Instance methods: belong to objects, require object instance for invocation
+  - Implicit “this” parameter available in instance methods
+
+### Memory Management
+
+- Pass-by-value behavior
+  - Each variable contains independent copy of value
+  - Modifications to one variable do not affect others
+- Pass-by-reference behavior
+  - Variables contain references to memory objects
+  - Multiple variables can reference the same object
+  - Garbage Collector automatically manages memory allocation
+
+
+## Resources:
+
+- [Lesson Code in Github](https://github.com/isel-leic-ave/2026-lae-43d/tree/main/Lesson03)
+- [Lesson 03 recording](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQDHO_w7pwpSQJmuhmDwb8xJAcrOmI8OZ7vKxMUpt6lh9AY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=en1VmJ)
+
+---
