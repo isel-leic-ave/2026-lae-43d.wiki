@@ -3,6 +3,7 @@
 * _23-02-2025_ - [Lesson 02 - Introduction and Modern VMs](#lesson-02)
 * _27-02-2025_ - [Lesson 03 - JVM componentes and Type System](#lesson-03)
 * _06-03-2025_ - [Lesson 04 - Kotlin and JVM Type Systems](#lesson-04)
+* _06-03-2025_ - [Lesson 05 - OOP, Inheritance, and JVM Bytecode](#lesson-05)
 
 ***
 
@@ -295,3 +296,76 @@ _02-03-2025_ - C.2.07
 
 ---
 
+## <a name="lesson-05">Lesson 05 - OOP, Inheritance, and JVM Bytecode</a>
+
+_06-03-2025_ - C.2.10
+
+## Class Summary:
+
+- JVM bytecode instruction fundamentals and stack-based execution model
+- Class inheritance mechanisms and type compatibility in object-oriented programming
+- Type checking differences between compile-time and runtime verification
+- Casting operations (upcasting vs downcasting) and their safety implications
+- Primitive type boxing/unboxing concepts introduction
+
+## Topics:
+
+### JVM Bytecode and Stack-Based Architecture
+
+- JVM instructions operate using a stack-based execution model
+  - Stack follows LIFO (Last In, First Out) principle
+  - Instructions with “load” prefix place values onto the evaluation stack
+  - Instructions with “store” prefix remove values from stack and save them
+- Function parameters identified by position (starting from zero)
+  - First parameter is position 0, second is position 1, etc.
+  - Local variables table contains both parameters and local variables
+- Example bytecode analysis of simple inheritance operations demonstrated
+
+### Object-Oriented Programming Inheritance Concepts
+
+- Classes represent real-world concepts to bridge programming and human ideas
+  - Abstract concepts (like invoices) and physical objects can be modeled
+  - Classes define the structure/format of objects representing these ideas
+- Inheritance primary purpose: code reuse and avoiding duplication
+  - Derived class inherits all members from base class
+  - Can add additional functionality without copying existing code
+- Type compatibility hierarchy established through inheritance
+  - Any instance of derived class can substitute for base class instance
+  - Derived objects “are” base class objects (with additional features)
+
+### Static vs Dynamic Type System
+
+- Static type: declared type of variable at compile time
+- Dynamic type: actual type of object referenced at runtime
+- Type compatibility guarantee: dynamic type must be compatible with static type
+  - Compatible means either exact match or derived from static type
+- Variable can reference objects of different (but compatible) types during execution
+
+### Casting Operations and Safety
+
+- Upcasting (base class direction): always safe, no verification needed
+  - Example: B instance can always be treated as A instance
+  - Compiler allows without additional checks
+- Downcasting (derived class direction): potentially unsafe, requires runtime verification
+  - Example: A instance cannot always be treated as B instance
+  - Compiler generates checkcast bytecode instruction for runtime verification
+  - Throws exception if object is not compatible with target type
+- Kotlin’s as operator performs checked casting with exception on failure
+- Casting should be used carefully to avoid runtime exceptions
+
+### Primitive Types and Boxing
+
+- Primitive types (Int, Double, etc.) have special treatment for efficiency
+- Nullable primitive types require boxing into wrapper objects
+  - Non-nullable Int is primitive type
+  - Nullable Int? becomes object wrapper containing the value
+- Boxing: converting primitive value to wrapper object
+- Unboxing: extracting primitive value from wrapper object
+- JVM provides specific instructions to handle boxing/unboxing operations
+- Attempted unboxing of null reference results in runtime exception
+
+## Resources:
+
+- [Lesson Code in Github](https://github.com/isel-leic-ave/2026-lae-43d/tree/main/lesson05-boxing-unboxing)
+- [Lesson 05 recording - part 1](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQBj_whnj7uhRISHpQTIJq5MAQg99tLQyof0zMkqH9jM4kE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=IrYWvo)
+- [Lesson 05 recording - part 2](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQDBPNeyTlm9SYkxXR4KZQMCAfo374vYRPAB0laEytI9P34?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=tpze1b)
