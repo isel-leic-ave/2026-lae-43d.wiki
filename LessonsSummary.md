@@ -4,6 +4,7 @@
 * _27-02-2025_ - [Lesson 03 - JVM componentes and Type System](#lesson-03)
 * _06-03-2025_ - [Lesson 04 - Kotlin and JVM Type Systems](#lesson-04)
 * _06-03-2025_ - [Lesson 05 - OOP, Inheritance, and JVM Bytecode](#lesson-05)
+* _09-03-2025_ - [Lesson 06 - Type System. Boxing, Unboxing, and Generics](#lesson-06)
 
 ***
 
@@ -369,3 +370,92 @@ _06-03-2025_ - C.2.10
 - [Lesson Code in Github](https://github.com/isel-leic-ave/2026-lae-43d/tree/main/lesson05-boxing-unboxing)
 - [Lesson 05 recording - part 1](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQBj_whnj7uhRISHpQTIJq5MAQg99tLQyof0zMkqH9jM4kE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=IrYWvo)
 - [Lesson 05 recording - part 2](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQDBPNeyTlm9SYkxXR4KZQMCAfo374vYRPAB0laEytI9P34?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=tpze1b)
+
+---
+
+## <a name="lesson-06">Lesson 06 - Type System. Boxing, Unboxing, and Generics</a>
+
+_09-03-2025_ - C.2.07
+
+## Class Summary:
+
+- Boxing and unboxing operations between primitive types and reference types in the JVM
+- Type casting (upcasting and downcasting) and the associated JVM instructions
+- Type erasure in Java generics and its implications for runtime type checking
+- Compilation from Kotlin to JVM bytecode showing auto-generated type conversion instructions
+
+## Topics:
+
+### Boxing and Unboxing Operations
+
+- Nullable types in Kotlin require boxing primitive values into wrapper objects
+  - Example: Int? cannot be represented as primitive int since null needs representation
+  - JVM uses Integer wrapper class to box primitive int values
+  - Boxing creates object containing primitive value using Integer.valueOf() method
+- Unboxing extracts primitive value from wrapper object
+  - Uses methods like intValue(), doubleValue() etc.
+  - Generated automatically by Kotlin compiler when needed
+- Performance implications
+  - Boxing requires object allocation and memory management
+  - Unboxing requires method calls and type verification
+  - Significant overhead when operations occur in tight loops
+
+### Type Casting and JVM Instructions
+
+- Upcasting (safe casting to base type)
+  - Always safe, no runtime verification needed
+  - Loses access to subtype-specific methods and properties
+  - Used for polymorphism and generic algorithm implementation
+- Downcasting (unsafe casting to derived type)
+  - Requires checkcast JVM instruction for runtime type verification
+  - Can throw ClassCastException if object is not of expected type
+  - Kotlin’s as operator generates this instruction
+  - Elvis operator ?: provides safe alternative for handling null cases
+
+### JVM Bytecode Analysis
+
+- Compiler-generated instructions for type operations
+  - invokestatic Integer.valueOf() for boxing operations
+  - invokevirtual intValue() for unboxing operations
+  - checkcast instruction for type verification before casting
+  - instanceof checks generated for safe casting patterns
+- Variable table shows type information
+  - Primitive types shown as int, double etc.
+  - Reference types show full qualified names like java.lang.Integer
+  - Compiler optimizations may eliminate unused boxing operations
+
+### Generics and Type Erasure
+
+- Purpose of generics
+  - Avoid code duplication by creating parameterized types
+  - Single implementation works with multiple concrete types
+  - Compile-time type safety without runtime overhead
+- Type erasure problem
+  - JVM has no native support for generics
+  - All generic type information erased at compilation
+  - Generic types become raw Object types in bytecode
+  - Compiler generates checkcast instructions for type safety
+- Runtime implications
+  - Cannot determine generic type parameters at runtime
+  - Possible to circumvent compiler checks leading to ClassCastException
+  - Warning: unchecked cast operations should be avoided
+- Example analysis
+  - MutableList<Student> becomes MutableList of Object in JVM
+  - Accessing elements requires automatic casting back to Student
+  - Adding wrong type through raw reference causes runtime failure
+
+### Practical Recommendations
+
+- Avoid unsafe casting operations
+  - Use is checks before casting with as operator
+  - Prefer Elvis operator ?: for null handling over !! operator
+  - Understand performance cost of frequent boxing/unboxing
+- Generic type safety
+  - Never use raw generic types to circumvent compiler
+  - Compiler warnings about unchecked operations indicate potential problems
+  - Type erasure means runtime type information is limited
+
+## Resources:
+
+- [Lesson Code in Github](https://github.com/isel-leic-ave/2026-lae-43d/tree/main/lesson06-type-system)
+- [Lesson 06 recording](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQAjN1O3da3ySJk_1-LFwH15AauAPGBavDdrnDl036m6E58?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=wIHvUa)
